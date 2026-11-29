@@ -17,8 +17,8 @@ finish-args:
   - --socket=wayland
   - --share=ipc
   - --device=dri
-  # Work around upstream WebKitGTK Wayland dmabuf protocol errors (#282).
-  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+  # Avoid hardware DMA-BUF issues without disabling WebKitGTK's backing store (#282, #315).
+  - --env=WEBKIT_DMABUF_RENDERER_FORCE_SHM=1
   - --share=network
 
 
@@ -73,7 +73,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/linx-systems/clamui.git
-        commit: "c62f373daf46ca2ed08ea831ae8dca89a65a0242"
+        commit: "ce8e20c48e1c91687259bfb8c788724b564988a0"
       # Generated only from an actual Cargo.lock; never hand-edit checksums.
       - cargo-sources.json
       # Generated only from Bun's exported desktop/yarn.lock. It includes the
